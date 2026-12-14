@@ -97,7 +97,7 @@ export function CustomCursor() {
   return (
     <div
       aria-hidden="true"
-      className="pointer-events-none fixed left-0 top-0 z-[99] hidden lg:grid place-items-center rounded-full bg-[#D3302B] text-[#F7EFDF] transition-[width,height,margin,font-size] duration-200"
+      className="pointer-events-none fixed left-0 top-0 z-[120] hidden lg:grid place-items-center rounded-full bg-[#D3302B] text-[#F7EFDF] transition-[width,height,margin,font-size] duration-200"
       style={{
         transform: `translate(${pos.x}px, ${pos.y}px)`,
         width: big ? 72 : 16,

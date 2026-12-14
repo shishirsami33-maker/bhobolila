@@ -3,7 +3,7 @@
 import React, { Suspense, useEffect } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { X } from "lucide-react";
+import { ArrowUpRight, X } from "lucide-react";
 import { siteConfig } from "@/config/site";
 import { useBookingModal } from "@/components/providers/BookingModalContext";
 import { BookingInterface } from "@/components/booking/BookingInterface";
@@ -33,49 +33,57 @@ export function BookingModal() {
       aria-modal="true"
       aria-labelledby="booking-modal-heading"
       onClick={closeBooking}
-      className="fixed inset-0 z-[75] flex items-start justify-center overflow-y-auto bg-black/90 p-4 sm:p-8"
+      className="fixed inset-0 z-[75] flex items-start justify-center overflow-y-auto bg-black/90 p-3 sm:p-6 backdrop-blur-xs"
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className="my-auto w-full max-w-2xl max-h-[92svh] overflow-y-auto border-2 border-[#F7EFDF]/25 bg-[#000000]"
+        className="my-auto w-full max-w-3xl max-h-[92svh] overflow-y-auto border-2 border-[#F7EFDF]/35 bg-[#000000] shadow-2xl"
       >
-        <div className="flex items-center justify-between border-b border-[#F7EFDF]/15 px-6 py-4">
+        {/* Top Studio Bar */}
+        <div className="sticky top-0 z-10 flex items-center justify-between border-b-2 border-[#F7EFDF]/20 bg-[#000000] px-5 py-4 sm:px-7">
           <div className="flex items-center gap-3">
             <Image
               src={siteConfig.brand.logo.trademarkSrc}
               alt={siteConfig.brand.logo.trademarkAlt}
-              width={26}
-              height={29}
+              width={28}
+              height={31}
               unoptimized
-              className="h-6 w-auto object-contain"
+              className="h-7 w-auto object-contain"
             />
-            <h2
-              id="booking-modal-heading"
-              className="d text-2xl sm:text-3xl text-[#F7EFDF]"
-            >
-              Book a free meeting
-            </h2>
+            <div>
+              <h2
+                id="booking-modal-heading"
+                className="d text-2xl sm:text-3xl text-[#F7EFDF]"
+              >
+                Book a free meeting
+              </h2>
+              <p className="text-[11px] font-bold uppercase tracking-widest text-[#D3302B]">
+                30-Min Discovery Session · Dhaka (GMT+6)
+              </p>
+            </div>
           </div>
+
           <div className="flex items-center gap-3">
             <Link
               href="/book"
               onClick={closeBooking}
-              className="text-xs underline text-[#8d8676] hover:text-[#F7EFDF]"
+              className="hidden sm:inline-flex items-center gap-1 rounded-full border border-[#F7EFDF]/30 px-3 py-1 text-xs font-bold text-[#F7EFDF] hover:border-[#D3302B] hover:text-[#D3302B]"
             >
-              Full page
+              <span>Full page</span>
+              <ArrowUpRight className="h-3 w-3" />
             </Link>
             <button
               type="button"
               aria-label="Close booking dialog"
               onClick={closeBooking}
-              className="cursor-pointer p-1 text-[#F7EFDF] hover:text-[#D3302B]"
+              className="cursor-pointer rounded-full border border-[#F7EFDF]/25 p-1.5 text-[#F7EFDF] hover:border-[#D3302B] hover:bg-[#D3302B] transition-colors"
             >
-              <X className="h-5 w-5" />
+              <X className="h-4 w-4" />
             </button>
           </div>
         </div>
 
-        <div className="p-6">
+        <div className="p-5 sm:p-7">
           <Suspense
             fallback={
               <div className="py-10 text-xs text-[#8d8676]">Loading...</div>
