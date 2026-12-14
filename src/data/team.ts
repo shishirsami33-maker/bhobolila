@@ -31,7 +31,7 @@ export const founders: FounderProfile[] = [
   {
     id: "pial-mahmud",
     name: "Pial Mahmud",
-    designation: "Co-Founder & Creative Director",
+    designation: "Co-Founder & Chief Creative Director",
     photoSrc: "/founders/pial-mahmud.jpg",
     linkedin: "https://www.linkedin.com/in/pial-mahmud-399207350/",
     facebook: "https://www.facebook.com/pialmahmud143/",

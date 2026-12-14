@@ -4,7 +4,7 @@ import { TeamClient } from "@/components/team/TeamClient";
 
 const title = "Founders & Team";
 const description =
-  "Meet Md Shahriar Shishir Sami (Founder & CEO) and Pial Mahmud (Co-Founder & Creative Director) leading Bhobolila Shango in Dhaka, Bangladesh.";
+  "Meet Md Shahriar Shishir Sami (Founder & CEO) and Pial Mahmud (Co-Founder & Chief Creative Director) leading Bhobolila Shango in Dhaka, Bangladesh.";
 
 export const metadata: Metadata = {
   title,
