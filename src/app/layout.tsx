@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Anek_Bangla, Bricolage_Grotesque } from "next/font/google";
 import "./globals.css";
 import { siteConfig } from "@/config/site";
+import { founders } from "@/data/team";
 import {
   CinemaMotionProvider,
   CustomCursor,
@@ -40,13 +41,24 @@ export const metadata: Metadata = {
     template: siteConfig.seo.titleTemplate,
   },
   description: siteConfig.seo.description,
+  applicationName: siteConfig.brand.name,
+  authors: founders.map((f) => ({ name: f.name, url: f.websiteHref || f.linkedin })),
+  creator: siteConfig.brand.name,
+  publisher: siteConfig.brand.name,
+  category: "Film & Video Production",
   keywords: [
     "Bhobolila Shango",
     "ভবলীলা সাঙ্গ",
+    "Bhobolila Sangho",
     "Creative Production House Bangladesh",
+    "Film Production House Dhaka",
     "Independent Film Studio Bangladesh",
+    "Commercial Video Production Dhaka",
     "Short Film Production Bangladesh",
     "Documentary Filmmaking Bangladesh",
+    "Reels & Digital Video Production",
+    "Md Shahriar Shishir Sami",
+    "Pial Mahmud",
   ],
   alternates: {
     canonical: "/",
@@ -86,25 +98,43 @@ export const metadata: Metadata = {
   robots: {
     index: true,
     follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-video-preview": -1,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+    },
   },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   const organizationJsonLd = {
     "@context": "https://schema.org",
-    "@type": "Organization",
+    "@type": "ProductionCompany",
     name: siteConfig.brand.name,
     alternateName: siteConfig.brand.bengaliName,
     url: siteConfig.brand.domain,
     logo: `${siteConfig.brand.domain}${siteConfig.brand.logo.originalSrc}`,
+    image: `${siteConfig.brand.domain}${siteConfig.seo.ogImage}`,
     description: siteConfig.seo.description,
     slogan: siteConfig.brand.motto,
     email: siteConfig.contact.email,
     telephone: siteConfig.contact.phonePrimaryDisplay,
+    founders: founders.map((f) => ({
+      "@type": "Person",
+      name: f.name,
+      jobTitle: f.designation,
+      sameAs: [f.linkedin, f.facebook, f.instagram],
+    })),
     address: {
       "@type": "PostalAddress",
+      streetAddress: "Dhaka Cantonment",
+      addressLocality: "Dhaka",
+      postalCode: "1206",
       addressCountry: "BD",
     },
+    sameAs: siteConfig.socialLinks.map((s) => s.url).filter(Boolean),
   };
 
   return (

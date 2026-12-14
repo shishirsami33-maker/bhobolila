@@ -1,88 +1,41 @@
-export type TeamGroup = "founders" | "core";
-
-export interface TeamMember {
+export interface FounderProfile {
   id: string;
-  group: TeamGroup;
-  designation: string;
   name: string;
-  photoSrc: string | null;
-  bio: string;
-  expertise: string[];
-  socials?: {
-    instagram?: string | null;
-    linkedin?: string | null;
-    youtube?: string | null;
-    website?: string | null;
-  };
-  isPlaceholder: boolean;
+  designation: string;
+  photoSrc: string;
+  whatsappDisplay?: string;
+  whatsappHref?: string;
+  email?: string;
+  websiteDisplay?: string;
+  websiteHref?: string;
+  linkedin: string;
+  facebook: string;
+  instagram: string;
 }
 
-export const teamMembers: TeamMember[] = [
+export const founders: FounderProfile[] = [
   {
-    id: "founder-ceo",
-    group: "founders",
-    designation: "Managing Director (CEO)",
-    name: "Name Pending",
-    photoSrc: null,
-    bio: "Profile placeholder — add name, photo, and bio in src/data/team.ts.",
-    expertise: ["Leadership", "Production"],
-    socials: {},
-    isPlaceholder: true,
+    id: "shishir-sami",
+    name: "Md Shahriar Shishir Sami",
+    designation: "Founder & CEO",
+    photoSrc: "/founders/shishir-sami.jpg",
+    whatsappDisplay: "+880 1816-729550",
+    whatsappHref: "https://wa.me/8801816729550",
+    email: "shishirsami33@gmail.com",
+    websiteDisplay: "www.shishirsami.com",
+    websiteHref: "https://www.shishirsami.com",
+    linkedin: "https://www.linkedin.com/in/shishirsami",
+    facebook: "https://www.facebook.com/shahriarshishirsami",
+    instagram: "https://www.instagram.com/_shi_shir_33",
   },
   {
-    id: "founder-creative-director",
-    group: "founders",
-    designation: "Creative Director",
-    name: "Name Pending",
-    photoSrc: null,
-    bio: "Profile placeholder — add name, photo, and bio in src/data/team.ts.",
-    expertise: ["Direction", "Storytelling"],
-    socials: {},
-    isPlaceholder: true,
-  },
-  {
-    id: "core-film-production",
-    group: "core",
-    designation: "Director of Film & Production",
-    name: "Name Pending",
-    photoSrc: null,
-    bio: "Profile placeholder — add name, photo, and bio in src/data/team.ts.",
-    expertise: ["Film Direction", "Set Craft"],
-    socials: {},
-    isPlaceholder: true,
-  },
-  {
-    id: "core-content-writing",
-    group: "core",
-    designation: "Head of Content & Writing",
-    name: "Name Pending",
-    photoSrc: null,
-    bio: "Profile placeholder — add name, photo, and bio in src/data/team.ts.",
-    expertise: ["Screenwriting", "Narrative"],
-    socials: {},
-    isPlaceholder: true,
-  },
-  {
-    id: "core-production-management",
-    group: "core",
-    designation: "Head of Production Management",
-    name: "Name Pending",
-    photoSrc: null,
-    bio: "Profile placeholder — add name, photo, and bio in src/data/team.ts.",
-    expertise: ["Scheduling", "Logistics"],
-    socials: {},
-    isPlaceholder: true,
-  },
-  {
-    id: "core-post-production",
-    group: "core",
-    designation: "Head of Post-production",
-    name: "Name Pending",
-    photoSrc: null,
-    bio: "Profile placeholder — add name, photo, and bio in src/data/team.ts.",
-    expertise: ["Editing", "Colour & Sound"],
-    socials: {},
-    isPlaceholder: true,
+    id: "pial-mahmud",
+    name: "Pial Mahmud",
+    designation: "Co-Founder & Creative Director",
+    photoSrc: "/founders/pial-mahmud.jpg",
+    linkedin: "https://www.linkedin.com/in/pial-mahmud-399207350/",
+    facebook: "https://www.facebook.com/pialmahmud143/",
+    instagram: "https://www.instagram.com/piaaaal_3/",
   },
 ];
 

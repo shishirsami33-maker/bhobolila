@@ -37,7 +37,7 @@ export function BookingModal() {
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className="my-auto w-full max-w-2xl border-2 border-[#F7EFDF]/25 bg-[#000000]"
+        className="my-auto w-full max-w-2xl max-h-[92svh] overflow-y-auto border-2 border-[#F7EFDF]/25 bg-[#000000]"
       >
         <div className="flex items-center justify-between border-b border-[#F7EFDF]/15 px-6 py-4">
           <div className="flex items-center gap-3">

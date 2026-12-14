@@ -6,6 +6,7 @@ import Image from "next/image";
 import { siteConfig } from "@/config/site";
 import { coreServices, supportingCapabilities } from "@/data/services";
 import { useBookingModal } from "@/components/providers/BookingModalContext";
+import { CollabMarquee } from "@/components/sections/CollabMarquee";
 import { ClosingCTA } from "@/components/sections/ClosingCTA";
 
 export function ServicesClient() {
@@ -30,12 +31,19 @@ export function ServicesClient() {
         <h1 className="d mt-4 text-[clamp(48px,9.5vw,148px)]">
           What we make.
         </h1>
-        <p className="mt-6 text-lg text-[#8d8676] max-w-[46ch]">
-          Content creation and film production. No fluff, no agency bloat—just
-          the craft your story needs.
+        <p className="mt-6 text-lg text-[#8d8676] max-w-[48ch]">
+          Content creation and film production. Almost{" "}
+          <span className="text-[#F7EFDF] font-semibold">
+            {siteConfig.reachHighlights.facebookViews} Facebook
+          </span>{" "}
+          and{" "}
+          <span className="text-[#F7EFDF] font-semibold">
+            {siteConfig.reachHighlights.instagramViews} Instagram
+          </span>{" "}
+          views across productions in the last 6 months.
         </p>
 
-        {/* Core Services — matching HTML .rows */}
+        {/* Core Services */}
         <ul className="rows">
           {coreServices.map((service) => (
             <li
@@ -86,7 +94,7 @@ export function ServicesClient() {
         </div>
       </section>
 
-      {/* Supporting Capabilities — Warm Paper (#F7EFDF) */}
+      {/* Supporting Capabilities (#F7EFDF) */}
       <section
         id="capabilities"
         className="section-pad bg-[#F7EFDF] text-[#000000]"
@@ -108,6 +116,9 @@ export function ServicesClient() {
           ))}
         </div>
       </section>
+
+      {/* Collaborations logo marquee */}
+      <CollabMarquee variant="ink" />
 
       <ClosingCTA />
     </>

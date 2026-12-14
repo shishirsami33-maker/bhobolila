@@ -4,12 +4,25 @@ import Image from "next/image";
 import { siteConfig } from "@/config/site";
 import { BookingInterface } from "@/components/booking/BookingInterface";
 
+const title = "Book a Free Meeting";
+const description =
+  "Schedule a free 30-minute introductory film & content production consultation with Bhobolila Shango in Bangladesh Standard Time (GMT+6).";
+
 export const metadata: Metadata = {
-  title: "Book a Free Meeting",
-  description:
-    "Book a free 30-minute introductory meeting with Bhobolila Shango in Bangladesh Standard Time (GMT+6).",
-  alternates: {
-    canonical: "/book",
+  title,
+  description,
+  alternates: { canonical: "/book" },
+  openGraph: {
+    title: `${title} | ${siteConfig.brand.name}`,
+    description,
+    url: `${siteConfig.brand.domain}/book`,
+    images: [{ url: siteConfig.seo.ogImage, width: 1200, height: 630 }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: `${title} | ${siteConfig.brand.name}`,
+    description,
+    images: [siteConfig.seo.ogImage],
   },
 };
 
@@ -29,7 +42,7 @@ export default function BookMeetingPage() {
           {siteConfig.booking.meetingDurationMinutes} min · Bangladesh Time
         </p>
       </div>
-      <h1 className="d mt-4 text-[clamp(48px,9.5vw,144px)]">
+      <h1 className="d mt-4 text-[clamp(44px,9vw,144px)]">
         Book a free
         <br />
         meeting.

@@ -11,6 +11,7 @@ import {
 import { pastCollaborations } from "@/data/collaborations";
 import { ProjectCard } from "@/components/portfolio/ProjectCard";
 import { YouTubePlayerModal } from "@/components/portfolio/YouTubePlayerModal";
+import { CollabMarquee } from "@/components/sections/CollabMarquee";
 import { ClosingCTA } from "@/components/sections/ClosingCTA";
 
 export function PortfolioClient() {
@@ -56,11 +57,26 @@ export function PortfolioClient() {
           </p>
         </div>
         <h1 className="d mt-4 text-[clamp(48px,9.5vw,148px)]">Our work.</h1>
-        <p className="mt-5 text-[18px] text-[#8d8676]">
-          Independent films, documentaries and commissioned stories.
-        </p>
+        <div className="mt-5 flex flex-wrap items-center justify-between gap-4">
+          <p className="text-[18px] text-[#8d8676]">
+            {portfolioProjects.length} films &amp; campaigns ·{" "}
+            <span className="text-[#F7EFDF] font-semibold">
+              Almost {siteConfig.reachHighlights.facebookViews} Facebook &amp;{" "}
+              {siteConfig.reachHighlights.instagramViews} Instagram views
+            </span>{" "}
+            in the last 6 months.
+          </p>
+          <a
+            href="https://www.youtube.com/@BhobolilaShango"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="rounded-full border-2 border-[#D3302B] px-5 py-2 text-xs font-bold uppercase tracking-wider text-[#F7EFDF] hover:bg-[#D3302B] transition-colors"
+          >
+            Watch on YouTube (@BhobolilaShango) ↗
+          </a>
+        </div>
 
-        {/* Minimal Category Pills */}
+        {/* Category Pills */}
         <div
           role="tablist"
           aria-label="Filter productions by category"
@@ -87,7 +103,7 @@ export function PortfolioClient() {
           })}
         </div>
 
-        {/* Project Grid */}
+        {/* Video Grid */}
         <div className="mt-12 grid grid-cols-1 gap-8 md:grid-cols-2">
           {filteredProjects.map((project, idx) => (
             <ProjectCard
@@ -100,7 +116,10 @@ export function PortfolioClient() {
         </div>
       </section>
 
-      {/* Past Collaborations (#F7EFDF) */}
+      {/* Sliding Logo Marquee */}
+      <CollabMarquee variant="ink" />
+
+      {/* Past Collaborations Grid (#F7EFDF) */}
       <section
         id="past-collaborations"
         className="section-pad bg-[#F7EFDF] text-[#000000] scroll-mt-20"
@@ -109,44 +128,28 @@ export function PortfolioClient() {
           Past collaborations
         </h2>
         <p className="mt-4 text-[18px] text-[#000000]/75">
-          Brands, organisations and creative partners.
+          {pastCollaborations.length} brands and partners we&rsquo;ve produced
+          work with.
         </p>
 
         <div className="mt-12 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 border-t-2 border-l-2 border-[#000000]">
-          {sortedCollaborations.map((partner) => {
-            const cell = (
-              <div className="flex aspect-[3/2] items-center justify-center border-r-2 border-b-2 border-[#000000] p-6 hover:bg-[#000000] hover:text-[#F7EFDF] transition-colors">
-                {partner.logoSrc ? (
-                  <Image
-                    src={partner.logoSrc}
-                    alt={partner.name}
-                    width={140}
-                    height={56}
-                    className="max-h-11 w-auto object-contain grayscale hover:grayscale-0 transition-all"
-                  />
-                ) : (
-                  <span className="text-xs font-semibold opacity-55 text-center">
-                    {partner.name}
-                  </span>
-                )}
-              </div>
-            );
-
-            if (partner.websiteUrl) {
-              return (
-                <a
-                  key={partner.id}
-                  href={partner.websiteUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={partner.name}
-                >
-                  {cell}
-                </a>
-              );
-            }
-            return <div key={partner.id}>{cell}</div>;
-          })}
+          {sortedCollaborations.map((partner) => (
+            <div
+              key={partner.id}
+              className="flex aspect-[3/2] flex-col items-center justify-center gap-2 border-r-2 border-b-2 border-[#000000] bg-white p-5 transition-transform hover:scale-[1.02]"
+            >
+              <Image
+                src={partner.logoSrc}
+                alt={partner.name}
+                width={140}
+                height={70}
+                className="max-h-14 w-auto object-contain"
+              />
+              <span className="text-[11px] font-bold uppercase tracking-wider text-[#000000]/65">
+                {partner.name}
+              </span>
+            </div>
+          ))}
         </div>
       </section>
 

@@ -2,65 +2,46 @@ export interface CollaborationPartner {
   id: string;
   order: number;
   name: string;
-  /** Path to official partner logo inside /public/collaborations/ (SVG or PNG) */
-  logoSrc: string | null;
-  /** Optional partner website URL */
+  logoSrc: string;
   websiteUrl?: string | null;
-  isPlaceholder: boolean;
 }
 
-/**
- * PAST COLLABORATIONS CONFIGURATION
- * Add official brand, organisation, and client logos to /public/collaborations/
- * and update this array. No client or partner names have been invented.
- */
 export const pastCollaborations: CollaborationPartner[] = [
+  { id: "bkash", order: 1, name: "bKash", logoSrc: "/collaborations/bkash.jpg" },
+  { id: "brac", order: 2, name: "BRAC", logoSrc: "/collaborations/brac.png" },
+  { id: "walton", order: 3, name: "Walton", logoSrc: "/collaborations/walton.jpg" },
+  { id: "xiaomi", order: 4, name: "Xiaomi", logoSrc: "/collaborations/xiaomi.png" },
   {
-    id: "partner-01",
-    order: 1,
-    name: "Collaboration Slot 01",
-    logoSrc: null,
-    websiteUrl: null,
-    isPlaceholder: true,
-  },
-  {
-    id: "partner-02",
-    order: 2,
-    name: "Collaboration Slot 02",
-    logoSrc: null,
-    websiteUrl: null,
-    isPlaceholder: true,
-  },
-  {
-    id: "partner-03",
-    order: 3,
-    name: "Collaboration Slot 03",
-    logoSrc: null,
-    websiteUrl: null,
-    isPlaceholder: true,
-  },
-  {
-    id: "partner-04",
-    order: 4,
-    name: "Collaboration Slot 04",
-    logoSrc: null,
-    websiteUrl: null,
-    isPlaceholder: true,
-  },
-  {
-    id: "partner-05",
+    id: "cha-and-chill",
     order: 5,
-    name: "Collaboration Slot 05",
-    logoSrc: null,
-    websiteUrl: null,
-    isPlaceholder: true,
+    name: "Cha & Chill",
+    logoSrc: "/collaborations/cha-and-chill.jpg",
   },
   {
-    id: "partner-06",
+    id: "fit-elegance",
     order: 6,
-    name: "Collaboration Slot 06",
-    logoSrc: null,
-    websiteUrl: null,
-    isPlaceholder: true,
+    name: "Fit Elegance",
+    logoSrc: "/collaborations/fit-elegance.jpg",
   },
+  {
+    id: "goody-bro",
+    order: 7,
+    name: "Goody Bro",
+    logoSrc: "/collaborations/goody-bro.jpg",
+  },
+  {
+    id: "posh-lounge",
+    order: 8,
+    name: "Posh Lounge",
+    logoSrc: "/collaborations/posh-lounge.jpg",
+  },
+  { id: "prefine", order: 9, name: "Prefine", logoSrc: "/collaborations/prefine.jpg" },
+  {
+    id: "vibe-wear-bd",
+    order: 10,
+    name: "Vibe Wear BD",
+    logoSrc: "/collaborations/vibe-wear-bd.jpg",
+  },
+  { id: "waazir", order: 11, name: "Waazir", logoSrc: "/collaborations/waazir.jpg" },
+  { id: "zebra", order: 12, name: "Zebra", logoSrc: "/collaborations/zebra.jpg" },
 ];

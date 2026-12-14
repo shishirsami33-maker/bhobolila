@@ -1,7 +1,7 @@
 export interface SocialLink {
-  id: "youtube" | "facebook" | "instagram" | "linkedin";
+  id: "instagram" | "facebook" | "linkedin" | "youtube";
   label: string;
-  /** Paste your official channel/page URL here when ready (e.g. "https://youtube.com/@...") */
+  handle: string;
   url: string | null;
 }
 
@@ -19,7 +19,7 @@ export const siteConfig = {
     motto: "ABSOLUTE CINEMA.",
     philosophy: "Scattered Talents. Shared Imagination. Collective Creation.",
     tagline:
-      "An independent creative production house bringing stories to life through imagination, collaboration and cinematic craft.",
+      "An independent creative production house in Bangladesh bringing stories to life through cinema, direction and collective craft.",
     domain: "https://bhobolilashango.com",
     yearFounded: 2026,
     logo: {
@@ -39,20 +39,20 @@ export const siteConfig = {
     defaultTitle: "Bhobolila Shango | Independent Creative Production House",
     titleTemplate: "%s | Bhobolila Shango",
     description:
-      "Bhobolila Shango is an independent creative production house based in Bangladesh, creating short films, documentaries, branded videos, storytelling productions and original audiovisual content.",
+      "Bhobolila Shango is an independent creative production house based in Dhaka Cantonment, Dhaka, Bangladesh, creating commercial films, short films, documentaries, reels and original audiovisual storytelling.",
     ogImage: "/og-image.png",
   },
 
-  /**
-   * Optional silent background showreel video URL (e.g., "/video/showreel.mp4")
-   * Leave as null until original Bhobolila Shango showreel footage is uploaded.
-   * Never uses generic stock footage.
-   */
+  /** Verified recent reach across Bhobolila Shango productions */
+  reachHighlights: {
+    period: "Last 6 Months",
+    facebookViews: "60M+",
+    instagramViews: "30M+",
+    combinedSummary: "Almost 60M+ Facebook views & 30M+ Instagram views in the last 6 months.",
+  },
+
   heroShowreelUrl: null as string | null,
 
-  /**
-   * Toggle top-level studio announcement (new film release, festival screening, open call).
-   */
   announcement: {
     enabled: false,
     label: "PRODUCTION SLATE",
@@ -66,23 +66,16 @@ export const siteConfig = {
     whatsappDisplay: "+880 1315-349233",
     whatsappHref:
       "https://wa.me/8801315349233?text=Hello%20Bhobolila%20Shango%2C%20I%20would%20like%20to%20discuss%20a%20project.",
-    phonePrimaryDisplay: "+880 1816-729550",
-    phonePrimaryHref: "tel:+8801816729550",
-    phoneSecondaryDisplay: "+880 1960-034824",
-    phoneSecondaryHref: "tel:+8801960034824",
+    phonePrimaryDisplay: "+880 1315-349233",
+    phonePrimaryHref: "tel:+8801315349233",
     location: "Bangladesh",
-    /** Leave empty until an official studio street address is ready to publish */
-    streetAddress: "",
+    streetAddress: "Dhaka Cantonment, Dhaka, Bangladesh, 1206",
     timezone: "Asia/Dhaka",
     timezoneLabel: "Bangladesh Standard Time (GMT+6)",
   },
 
   booking: {
     ctaLabel: "BOOK A FREE MEETING",
-    /**
-     * Set NEXT_PUBLIC_SCHEDULING_PROVIDER ("calendly" | "calcom" | "custom")
-     * and NEXT_PUBLIC_SCHEDULING_URL in .env.local to connect live calendar slots.
-     */
     provider:
       (process.env.NEXT_PUBLIC_SCHEDULING_PROVIDER as
         | "calendly"
@@ -108,9 +101,29 @@ export const siteConfig = {
   ],
 
   socialLinks: [
-    { id: "youtube", label: "YouTube", url: null },
-    { id: "facebook", label: "Facebook", url: null },
-    { id: "instagram", label: "Instagram", url: null },
-    { id: "linkedin", label: "LinkedIn", url: null },
+    {
+      id: "instagram",
+      label: "Instagram",
+      handle: "@bhobolila_shango",
+      url: "https://www.instagram.com/bhobolila_shango",
+    },
+    {
+      id: "facebook",
+      label: "Facebook",
+      handle: "bhobolilashango",
+      url: "https://www.facebook.com/bhobolilashango",
+    },
+    {
+      id: "linkedin",
+      label: "LinkedIn",
+      handle: "bhobolila-shango",
+      url: "https://www.linkedin.com/company/bhobolila-shango",
+    },
+    {
+      id: "youtube",
+      label: "YouTube",
+      handle: "@BhobolilaShango",
+      url: "https://www.youtube.com/@BhobolilaShango",
+    },
   ] satisfies SocialLink[],
 } as const;

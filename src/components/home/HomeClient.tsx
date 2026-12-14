@@ -4,37 +4,35 @@ import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
+import { ArrowUpRight, Play } from "lucide-react";
 import { siteConfig } from "@/config/site";
 import { coreServices } from "@/data/services";
-import {
-  extractYouTubeId,
-  getYouTubeThumbnailUrl,
-  portfolioProjects,
-  PortfolioProject,
-} from "@/data/portfolio";
-import { pastCollaborations } from "@/data/collaborations";
-import { associateNetworkDisciplines, teamMembers } from "@/data/team";
+import { portfolioProjects, PortfolioProject } from "@/data/portfolio";
+import { associateNetworkDisciplines, founders } from "@/data/team";
 import { useBookingModal } from "@/components/providers/BookingModalContext";
 import { YouTubePlayerModal } from "@/components/portfolio/YouTubePlayerModal";
+import { CollabMarquee } from "@/components/sections/CollabMarquee";
 
 interface RoleChipDef {
   label: string;
   x: number;
   y: number;
+  mx: number;
+  my: number;
   rot: number;
   variant: "c" | "r" | "o";
 }
 
 const ROLE_CHIPS: RoleChipDef[] = [
-  { label: "Director", x: 7, y: 17, rot: -6, variant: "c" },
-  { label: "Scriptwriter", x: 68, y: 11, rot: 5, variant: "r" },
-  { label: "Cinematographer", x: 10, y: 72, rot: 4, variant: "o" },
-  { label: "Editor", x: 76, y: 66, rot: -4, variant: "c" },
-  { label: "Sound designer", x: 42, y: 84, rot: 3, variant: "r" },
-  { label: "Actor", x: 84, y: 34, rot: 7, variant: "o" },
-  { label: "Designer", x: 4, y: 44, rot: -3, variant: "r" },
-  { label: "Colourist", x: 56, y: 8, rot: -5, variant: "o" },
-  { label: "Production", x: 28, y: 9, rot: 4, variant: "c" },
+  { label: "Director", x: 7, y: 17, mx: 6, my: 16, rot: -6, variant: "c" },
+  { label: "Scriptwriter", x: 68, y: 11, mx: 52, my: 14, rot: 5, variant: "r" },
+  { label: "Cinematographer", x: 10, y: 72, mx: 5, my: 64, rot: 4, variant: "o" },
+  { label: "Editor", x: 76, y: 66, mx: 66, my: 64, rot: -4, variant: "c" },
+  { label: "Sound designer", x: 42, y: 84, mx: 34, my: 71, rot: 3, variant: "r" },
+  { label: "Actor", x: 84, y: 34, mx: 70, my: 27, rot: 7, variant: "o" },
+  { label: "Designer", x: 4, y: 44, mx: 5, my: 29, rot: -3, variant: "r" },
+  { label: "Colourist", x: 56, y: 8, mx: 34, my: 22, rot: -5, variant: "o" },
+  { label: "Production", x: 28, y: 9, mx: 20, my: 10, rot: 4, variant: "c" },
 ];
 
 function DraggableChip({
@@ -47,6 +45,7 @@ function DraggableChip({
   heroRef: React.RefObject<HTMLElement | null>;
 }) {
   const chipRef = useRef<HTMLDivElement>(null);
+  const [isMobile, setIsMobile] = useState(false);
   const dragState = useRef({
     tx: 0,
     ty: 0,
@@ -56,6 +55,17 @@ function DraggableChip({
     ox: 0,
     oy: 0,
   });
+
+  useEffect(() => {
+    const mq = window.matchMedia("(max-width: 767px)");
+    const updateMobile = () => setIsMobile(mq.matches);
+    updateMobile();
+    mq.addEventListener("change", updateMobile);
+    return () => mq.removeEventListener("change", updateMobile);
+  }, []);
+
+  const posX = isMobile ? chip.mx : chip.x;
+  const posY = isMobile ? chip.my : chip.y;
 
   useEffect(() => {
     const el = chipRef.current;
@@ -69,8 +79,8 @@ function DraggableChip({
     };
 
     if (!reduce) {
-      dragState.current.tx = (hero.clientWidth * (50 - chip.x)) / 100;
-      dragState.current.ty = (hero.clientHeight * (46 - chip.y)) / 100;
+      dragState.current.tx = (hero.clientWidth * (50 - posX)) / 100;
+      dragState.current.ty = (hero.clientHeight * (46 - posY)) / 100;
       dragState.current.sc = 0;
       apply();
 
@@ -97,7 +107,7 @@ function DraggableChip({
     } else {
       apply();
     }
-  }, [chip.rot, chip.x, chip.y, heroRef, index]);
+  }, [chip.rot, posX, posY, heroRef, index]);
 
   const applyTransform = () => {
     const el = chipRef.current;
@@ -110,7 +120,7 @@ function DraggableChip({
     <div
       ref={chipRef}
       className={`chip ${chip.variant}`}
-      style={{ left: `${chip.x}%`, top: `${chip.y}%` }}
+      style={{ left: `${posX}%`, top: `${posY}%` }}
       onPointerDown={(e) => {
         const el = chipRef.current;
         if (!el) return;
@@ -163,7 +173,6 @@ export function HomeClient() {
     null
   );
 
-  // Scroll-filled manifesto words matching HTML reference
   useEffect(() => {
     const onScroll = () => {
       const el = manifestoRef.current;
@@ -193,7 +202,7 @@ export function HomeClient() {
 
   return (
     <>
-      {/* 1. HERO — Full black, giant official logo, flying draggable role chips */}
+      {/* 1. HERO — Full black, speech-bubble logo, flying draggable role chips */}
       <header
         ref={heroRef}
         id="top"
@@ -222,9 +231,9 @@ export function HomeClient() {
 
         <div className="absolute inset-x-[var(--pad)] bottom-[clamp(20px,4vw,40px)] z-[4] flex flex-col sm:flex-row justify-between gap-4 sm:items-end text-[15px] text-[#8d8676]">
           <div className="space-y-3">
-            <p className="text-[#F7EFDF] max-w-[40ch]">
-              We don&rsquo;t just make content. We create cinema. An independent
-              production house in Bangladesh.
+            <p className="text-[#F7EFDF] max-w-[42ch]">
+              We don&rsquo;t just make content. We create cinema. Based in{" "}
+              {siteConfig.contact.streetAddress}.
             </p>
             <div className="flex flex-wrap items-center gap-5 text-sm font-semibold text-[#F7EFDF]">
               <Link
@@ -351,7 +360,7 @@ export function HomeClient() {
         </ul>
       </section>
 
-      {/* 4. MARQUEE BAND — Solid Red (#D3302B) */}
+      {/* 4. MARQUEE BAND — Solid Red (#D3302B) Collective Roles */}
       <div className="band d" aria-hidden="true">
         <div className="band-track">
           {[...associateNetworkDisciplines, ...associateNetworkDisciplines].map(
@@ -362,30 +371,65 @@ export function HomeClient() {
         </div>
       </div>
 
-      {/* 5. SELECTED WORK & COLLABORATIONS — Paper (#F7EFDF) */}
+      {/* 4B. PAST COLLABORATIONS LOGO MARQUEE BAND — Same side-scrolling transition */}
+      <CollabMarquee variant="paper" />
+
+      {/* 5. SELECTED WORK — Paper (#F7EFDF) Live Video Posters */}
       <section className="section-pad bg-[#F7EFDF] text-[#000000]">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
             <h2 className="d text-[clamp(48px,9.5vw,144px)]">Selected work</h2>
             <p className="mt-5 text-[18px] text-[#000000]/80">
-              Independent films, documentaries and commissioned stories.
+              Real productions for brands and original stories. Click any frame
+              to watch.
             </p>
           </div>
-          <Link
-            href="/portfolio"
-            className="text-sm font-semibold underline underline-offset-4 text-[#000000] hover:text-[#D3302B]"
-          >
-            Full archive →
-          </Link>
+          <div className="flex flex-wrap items-center gap-6">
+            <a
+              href="https://www.youtube.com/@BhobolilaShango"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-sm font-semibold underline underline-offset-4 text-[#D3302B] hover:text-[#000000]"
+            >
+              YouTube (@BhobolilaShango) ↗
+            </a>
+            <Link
+              href="/portfolio"
+              className="text-sm font-semibold underline underline-offset-4 text-[#000000] hover:text-[#D3302B]"
+            >
+              All {portfolioProjects.length} films →
+            </Link>
+          </div>
         </div>
 
-        {/* 3D Tilt Posters matching HTML */}
+        {/* Verified 6-Month Production Reach */}
+        <div className="mt-10 grid grid-cols-1 sm:grid-cols-3 border-y-2 border-[#000000]">
+          <div className="py-5 sm:pr-6 border-b sm:border-b-0 sm:border-r-2 border-[#000000]">
+            <p className="d text-4xl sm:text-6xl text-[#D3302B]">
+              {siteConfig.reachHighlights.facebookViews}
+            </p>
+            <p className="mt-1 text-xs font-extrabold uppercase tracking-wider text-[#000000]">
+              Facebook Views · {siteConfig.reachHighlights.period}
+            </p>
+          </div>
+          <div className="py-5 sm:px-6 border-b sm:border-b-0 sm:border-r-2 border-[#000000]">
+            <p className="d text-4xl sm:text-6xl text-[#000000]">
+              {siteConfig.reachHighlights.instagramViews}
+            </p>
+            <p className="mt-1 text-xs font-extrabold uppercase tracking-wider text-[#000000]">
+              Instagram Views · {siteConfig.reachHighlights.period}
+            </p>
+          </div>
+          <div className="py-5 sm:pl-6 flex flex-col justify-center">
+            <p className="text-sm font-bold text-[#000000]/85">
+              Stories built to travel across feeds—without losing cinema craft.
+            </p>
+          </div>
+        </div>
+
+        {/* 3D Tilt Video Posters */}
         <div className="posters">
           {featuredProjects.map((project, idx) => {
-            const ytId = extractYouTubeId(project.youtubeUrl);
-            const thumb =
-              project.thumbnailOverride ||
-              (ytId ? getYouTubeThumbnailUrl(ytId, "hqdefault") : null);
             const variantClass = `p${(idx % 3) + 1}`;
             return (
               <article
@@ -411,13 +455,13 @@ export function HomeClient() {
                 }}
                 className={`poster ${variantClass}`}
               >
-                {thumb ? (
+                {project.posterSrc ? (
                   <Image
-                    src={thumb}
+                    src={project.posterSrc}
                     alt={project.title}
                     fill
                     sizes="(max-width: 768px) 100vw, 33vw"
-                    className="object-cover opacity-55 transition-opacity hover:opacity-75"
+                    className="object-cover object-center opacity-75 transition-opacity hover:opacity-95"
                   />
                 ) : (
                   <>
@@ -425,85 +469,107 @@ export function HomeClient() {
                     <span className="s" />
                   </>
                 )}
-                <h3 className="d">{project.category}</h3>
+
+                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent" />
+
+                {project.partnerLogo ? (
+                  <div className="absolute left-4 top-4 z-[2] flex h-11 w-11 items-center justify-center rounded-md bg-white p-1.5">
+                    <Image
+                      src={project.partnerLogo}
+                      alt={project.client || project.title}
+                      width={36}
+                      height={36}
+                      className="max-h-8 w-auto object-contain"
+                    />
+                  </div>
+                ) : null}
+
+                <div className="absolute right-4 top-4 z-[2] inline-flex items-center gap-1 rounded-full bg-[#D3302B] px-3 py-1 text-[11px] font-bold uppercase text-[#F7EFDF]">
+                  <Play className="h-3 w-3 fill-current" />
+                  <span>Play</span>
+                </div>
+
+                <h3 className="d">{project.title}</h3>
                 <small>
-                  {project.title} · {project.year}
+                  {project.category} · {project.year}
                 </small>
               </article>
             );
           })}
         </div>
-
-        {/* Minimal Past Collaborations strip */}
-        <div className="mt-16 pt-10 border-t-2 border-[#000000]/15">
-          <div className="flex flex-wrap items-center justify-between gap-4 mb-6">
-            <span className="d text-2xl sm:text-3xl">Past collaborations</span>
-            <Link
-              href="/portfolio#past-collaborations"
-              className="text-xs font-semibold uppercase tracking-wider text-[#000000]/70 hover:text-[#D3302B]"
-            >
-              Partner archive →
-            </Link>
-          </div>
-          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-3">
-            {pastCollaborations.map((partner) => (
-              <div
-                key={partner.id}
-                className="flex h-20 items-center justify-center border border-[#000000]/15 px-4 text-center"
-              >
-                {partner.logoSrc ? (
-                  <Image
-                    src={partner.logoSrc}
-                    alt={partner.name}
-                    width={120}
-                    height={48}
-                    className="max-h-10 w-auto object-contain grayscale hover:grayscale-0 transition-all"
-                  />
-                ) : (
-                  <span className="text-xs font-semibold text-[#000000]/45">
-                    {partner.name}
-                  </span>
-                )}
-              </div>
-            ))}
-          </div>
-        </div>
       </section>
 
-      {/* 6. COLLECTIVE / TEAM PREVIEW — Black (#000000) */}
+      {/* 6. FOUNDERS — Black (#000000) ONLY Md Shahriar Shishir Sami & Pial Mahmud */}
       <section className="section-pad bg-[#000000] text-[#F7EFDF] border-b-2 border-[#222222]">
         <div className="flex flex-wrap items-end justify-between gap-4 mb-12">
           <div>
-            <h2 className="d text-[clamp(48px,9.5vw,136px)]">
-              Different minds.
-            </h2>
+            <h2 className="d text-[clamp(48px,9.5vw,136px)]">The founders.</h2>
             <p className="mt-4 text-[18px] text-[#8d8676]">
-              One creative vision. Founders, core leads and an associate creator
-              network.
+              Two minds running Bhobolila Shango.
             </p>
           </div>
           <Link
             href="/team"
             className="text-sm font-semibold underline underline-offset-4 text-[#F7EFDF] hover:text-[#D3302B]"
           >
-            Meet the team →
+            Full profiles →
           </Link>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 border-t-2 border-[#F7EFDF]">
-          {teamMembers.map((member) => (
-            <Link
-              key={member.id}
-              href="/team"
-              className="group border-b border-[#F7EFDF]/25 py-6 sm:pr-8 flex flex-col justify-between gap-2 no-underline hover:text-[#D3302B] transition-colors"
+        <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:max-w-5xl">
+          {founders.map((founder) => (
+            <div
+              key={founder.id}
+              className="group grid grid-cols-1 sm:grid-cols-[180px_1fr] gap-6 border-2 border-[#F7EFDF]/20 p-5 hover:border-[#D3302B] transition-colors"
             >
-              <span className="text-xs uppercase tracking-widest text-[#D3302B]">
-                {member.designation}
-              </span>
-              <span className="d text-2xl sm:text-3xl text-[#F7EFDF] group-hover:text-[#D3302B]">
-                {member.name}
-              </span>
-            </Link>
+              <div className="relative aspect-[3/4] w-full overflow-hidden bg-[#111]">
+                <Image
+                  src={founder.photoSrc}
+                  alt={`${founder.name} — ${founder.designation}`}
+                  fill
+                  sizes="220px"
+                  className="object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
+                />
+              </div>
+
+              <div className="flex flex-col justify-between gap-4">
+                <div>
+                  <span className="text-xs font-bold uppercase tracking-widest text-[#D3302B]">
+                    {founder.designation}
+                  </span>
+                  <h3 className="d mt-2 text-3xl text-[#F7EFDF]">
+                    {founder.name}
+                  </h3>
+                </div>
+
+                <div className="flex flex-wrap gap-3 text-xs font-bold">
+                  <a
+                    href={founder.linkedin}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 rounded-full border border-[#F7EFDF]/30 px-3 py-1 hover:bg-[#F7EFDF] hover:text-[#000000] transition-colors"
+                  >
+                    LinkedIn <ArrowUpRight className="h-3 w-3" />
+                  </a>
+                  <a
+                    href={founder.facebook}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 rounded-full border border-[#F7EFDF]/30 px-3 py-1 hover:bg-[#F7EFDF] hover:text-[#000000] transition-colors"
+                  >
+                    Facebook <ArrowUpRight className="h-3 w-3" />
+                  </a>
+                  <a
+                    href={founder.instagram}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 rounded-full border border-[#F7EFDF]/30 px-3 py-1 hover:bg-[#F7EFDF] hover:text-[#000000] transition-colors"
+                  >
+                    Instagram <ArrowUpRight className="h-3 w-3" />
+                  </a>
+                </div>
+              </div>
+            </div>
           ))}
         </div>
       </section>

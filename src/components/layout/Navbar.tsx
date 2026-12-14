@@ -53,27 +53,28 @@ export function Navbar() {
           </span>
         </Link>
 
-        {/* Desktop links — minimal floating nav */}
+        {/* Desktop links — Home before Services, minimal floating nav */}
         <nav
           aria-label="Primary Navigation"
-          className="pointer-events-auto hidden md:flex items-center gap-[clamp(14px,2.8vw,32px)] text-[16px] font-semibold text-white mix-blend-difference"
+          className="pointer-events-auto hidden md:flex items-center gap-[clamp(14px,2.4vw,30px)] text-[16px] font-semibold text-white mix-blend-difference"
         >
-          {siteConfig.navigation
-            .filter((n) => n.href !== "/")
-            .map((item) => {
-              const active = pathname.startsWith(item.href);
-              return (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  className={`no-underline hover:underline underline-offset-[5px] ${
-                    active ? "underline" : ""
-                  }`}
-                >
-                  {item.label}
-                </Link>
-              );
-            })}
+          {siteConfig.navigation.map((item) => {
+            const active =
+              item.href === "/"
+                ? pathname === "/"
+                : pathname.startsWith(item.href);
+            return (
+              <Link
+                key={item.href}
+                href={item.href}
+                className={`no-underline hover:underline underline-offset-[5px] ${
+                  active ? "underline" : ""
+                }`}
+              >
+                {item.label}
+              </Link>
+            );
+          })}
           <button
             type="button"
             onClick={() => openBooking()}

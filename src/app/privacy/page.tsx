@@ -1,10 +1,25 @@
 import type { Metadata } from "next";
 import { siteConfig } from "@/config/site";
 
+const title = "Privacy Policy";
+const description = `Privacy Policy for ${siteConfig.brand.name} (${siteConfig.contact.streetAddress}).`;
+
 export const metadata: Metadata = {
-  title: "Privacy Policy",
-  description: `Privacy Policy for ${siteConfig.brand.name}.`,
+  title,
+  description,
   alternates: { canonical: "/privacy" },
+  openGraph: {
+    title: `${title} | ${siteConfig.brand.name}`,
+    description,
+    url: `${siteConfig.brand.domain}/privacy`,
+    images: [{ url: siteConfig.seo.ogImage, width: 1200, height: 630 }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: `${title} | ${siteConfig.brand.name}`,
+    description,
+    images: [siteConfig.seo.ogImage],
+  },
 };
 
 export default function PrivacyPolicyPage() {

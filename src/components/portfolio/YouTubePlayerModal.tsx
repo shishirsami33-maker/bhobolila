@@ -45,7 +45,7 @@ export function YouTubePlayerModal({
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className="w-full max-w-5xl border-2 border-[#F7EFDF]/25 bg-[#000000]"
+        className="w-full max-w-5xl max-h-[92svh] overflow-y-auto border-2 border-[#F7EFDF]/25 bg-[#000000]"
       >
         <div className="flex items-center justify-between border-b border-[#F7EFDF]/15 px-5 py-3.5">
           <div className="flex items-center gap-2.5">
@@ -71,8 +71,18 @@ export function YouTubePlayerModal({
           </button>
         </div>
 
-        <div className="aspect-video w-full bg-[#0a0a0a]">
-          {youtubeId ? (
+        <div className="aspect-video w-full bg-[#000000]">
+          {project.videoSrc ? (
+            <video
+              key={project.id}
+              src={project.videoSrc}
+              controls
+              autoPlay
+              playsInline
+              preload="auto"
+              className="h-full w-full bg-black object-contain"
+            />
+          ) : youtubeId ? (
             <iframe
               src={`https://www.youtube-nocookie.com/embed/${youtubeId}?autoplay=1&rel=0&modestbranding=1&playsinline=1`}
               title={project.title}
@@ -93,12 +103,7 @@ export function YouTubePlayerModal({
                 className="h-14 w-auto object-contain"
               />
               <p className="d text-2xl sm:text-3xl text-[#F7EFDF]">
-                YouTube Embed Ready
-              </p>
-              <p className="text-sm text-[#8d8676] max-w-md">
-                Add your official YouTube link in{" "}
-                <code className="text-[#F7EFDF]">src/data/portfolio.ts</code> to
-                play this film here.
+                Video Coming Soon
               </p>
             </div>
           )}
